@@ -1,0 +1,50 @@
+name: GUI Regression Test
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 1 * * 1"   # 매주 월요일 오전 1시
+
+jobs:
+  gui-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 시스템 의존성 설치
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb python3-tk python3-dev
+
+      - name: Python 환경 설정
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 의존성 설치
+        run: pip install -r requirements.txt
+
+      - name: 테스트 대상 앱 실행
+        run: |
+          # 테스트할 레거시 앱을 백그라운드로 실행
+          # 실제 앱 실행 명령으로 교체하세요
+          wine legacy_app.exe &
+          sleep 5   # 앱 시작 대기
+
+      - name: GUI 테스트 실행
+        run: |
+          export DISPLAY=:99
+          Xvfb :99 -screen 0 1920x1080x24 &
+          sleep 2
+          python report_generator.py
+        env:
+          DISPLAY: ":99"
+
+      - name: 리포트 업로드
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-reports
+          path: reports/
