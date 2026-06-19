@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!-- 고유 식별자: 역방향 도메인 형식 권장 -->
+  <key>Label</key>
+  <string>com.myautomation.report</string>
+
+  <!-- 실행할 명령과 인수 -->
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/local/bin/python3</string>
+    <string>/Users/yourname/scripts/report.py</string>
+  </array>
+
+  <!-- 실행 시간: 매일 09:00 -->
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>9</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+  </dict>
+
+  <!-- 작업 디렉토리 -->
+  <key>WorkingDirectory</key>
+  <string>/Users/yourname/scripts</string>
+
+  <!-- 로그 출력 -->
+  <key>StandardOutPath</key>
+  <string>/Users/yourname/scripts/logs/report.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/yourname/scripts/logs/report_error.log</string>
+
+  <!-- 로그인 시 자동 실행 -->
+  <key>RunAtLoad</key>
+  <false/>
+</dict>
+</plist>
