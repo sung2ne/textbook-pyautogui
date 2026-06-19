@@ -1,0 +1,67 @@
+version: "1.0"
+app: "레거시 생산관리 시스템 v3.2"
+
+test_cases:
+  - id: TC001
+    name: "로그인 성공"
+    given: "로그인 화면이 표시됨"
+    when:
+      - action: find_and_click
+        image: assets/input_username.png
+      - action: type_text
+        text: "admin"
+      - action: find_and_click
+        image: assets/input_password.png
+      - action: type_text
+        text: "password123"
+      - action: find_and_click
+        image: assets/btn_login.png
+      - action: wait
+        seconds: 2
+    then:
+      - assert: image_visible
+        image: expected/main_screen.png
+        confidence: 0.90
+        message: "로그인 후 메인 화면이 나타나야 합니다"
+
+  - id: TC002
+    name: "잘못된 비밀번호 오류 메시지"
+    given: "로그인 화면이 표시됨"
+    when:
+      - action: find_and_click
+        image: assets/input_username.png
+      - action: type_text
+        text: "admin"
+      - action: find_and_click
+        image: assets/input_password.png
+      - action: type_text
+        text: "wrong_password"
+      - action: find_and_click
+        image: assets/btn_login.png
+      - action: wait
+        seconds: 1
+    then:
+      - assert: image_visible
+        image: expected/error_wrong_password.png
+        confidence: 0.85
+        message: "잘못된 비밀번호 오류 메시지가 표시되어야 합니다"
+
+  - id: TC003
+    name: "신규 항목 저장"
+    given: "메인 화면이 표시됨"
+    when:
+      - action: find_and_click
+        image: assets/btn_new_item.png
+      - action: find_and_click
+        image: assets/input_item_name.png
+      - action: type_text
+        text: "테스트 상품 001"
+      - action: find_and_click
+        image: assets/btn_save.png
+      - action: wait
+        seconds: 1.5
+    then:
+      - assert: image_visible
+        image: expected/save_success_dialog.png
+        confidence: 0.85
+        message: "저장 완료 대화상자가 표시되어야 합니다"
